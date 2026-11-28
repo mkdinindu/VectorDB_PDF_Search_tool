@@ -155,8 +155,9 @@ def read_page(
 ) -> dict:
     """Read one page on demand; source may be a path or an indexed filename.
 
-    Use char_start/char_end from a search result to get just the relevant
-    passage. Text is capped at max_chars (default 8000).
+    Returns PDF page index and attempts to detect a printed page number from
+    header/footer text (printed_page). Use char_start/char_end for a passage.
+    Text is capped at max_chars (default 8000).
     """
     return tools.read_page(
         source=source,

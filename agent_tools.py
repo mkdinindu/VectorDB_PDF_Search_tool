@@ -183,6 +183,19 @@ def _page_text(pdf: Path, page: int, doc: fitz.Document) -> str:
     return text
 
 
+def _detect_printed_page(text: str) -> str | None:
+    lines = [ln.strip() for ln in text.splitlines() if ln.strip()]
+    candidates = lines[:8] + lines[-8:]
+    for ln in candidates:
+        if re.fullmatch(r'\d{1,4}', ln):
+            return ln
+    for ln in candidates:
+        m = re.search(r'\bPage\s+(\d{1,4})\b', ln, re.I)
+        if m:
+            return m.group(1)
+    return None
+
+
 @_serialized
 def read_page(
     source: str,
@@ -205,10 +218,17 @@ def read_page(
     end = max(start, end)
     selected = text[start:end]
     truncated = end < len(text)
+    printed_page = _detect_printed_page(text)
 
     return {
         "source": str(pdf),
         "page": page,
+        "printed_page": printed_page,
+        "printed_page_note": (
+            "Detected from page text (header/footer heuristics); verify for critical citations."
+            if printed_page
+            else "Not detected in extracted page text; cite by PDF page index."
+        ),
         "total_pages": total_pages,
         "char_start": start,
         "char_end": end,
