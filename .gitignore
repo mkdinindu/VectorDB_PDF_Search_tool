@@ -3,3 +3,6 @@ chroma_db/
 *.swp
 *.pdf
 app.py
+.cache/
+__pycache__/
+words.txt
