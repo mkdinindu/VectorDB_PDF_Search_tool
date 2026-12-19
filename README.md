@@ -4,6 +4,12 @@ Local semantic PDF search powered by a persistent [ChromaDB](https://www.trychro
 
 Everything runs locally — no API keys, no cloud services, and no uploads of your documents.
 
+<img width="1316" height="805" alt="Screenshot from 2026-12-19 19-58-39" src="https://github.com/user-attachments/assets/e075442a-4d7f-4e74-8eba-366d7896c7a0" />
+<img width="1316" height="805" alt="Screenshot from 2026-12-19 19-59-12" src="https://github.com/user-attachments/assets/79b7cc39-e233-49b8-9948-03260e168860" />
+
+
+
+
 ## Features
 
 - **Semantic search** — embed PDF text into ChromaDB and retrieve the most relevant chunks with similarity scores.
