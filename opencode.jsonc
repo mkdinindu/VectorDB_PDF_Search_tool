@@ -1,0 +1,16 @@
+{
+  // Relative paths keep this config portable across machines.
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "documentsearcher": {
+        "type": "local",
+        "command": [
+          "./.venv/bin/python",
+          "mcp_server.py"
+        ],
+        "cwd": "."
+      }
+    }
+  }
+}
